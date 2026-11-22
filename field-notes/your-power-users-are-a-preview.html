@@ -96,6 +96,12 @@
     .hero-img { margin-bottom: 22px; }
     .signup-block { margin-bottom: 64px; }
   }
+  .sources { margin: 36px 0 0; border-top: 1px solid var(--line); padding-top: 14px; font-size: 0.9rem; color: var(--muted, #5A6478); }
+  .sources summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .sources summary::-webkit-details-marker { display: none; }
+  .sources summary::before { content: "+"; display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; font-size: 0.85rem; line-height: 1; }
+  .sources[open] summary::before { content: "\2212"; }
+  .sources ol { padding-left: 20px; } .sources li { margin: 6px 0; overflow-wrap: anywhere; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Your power users are a preview of everyone else.","description":"Cursor's top 10% of users accounted for nearly two-thirds of all tokens. The most engaged also work differently: 86.6% ran agents in parallel, versus 25.2% in the middle band. What that means for Seed to Series A AI startups, and why to study your top users plus a few who slowed down.","datePublished":"2026-11-23","dateModified":"2026-11-23","image":"https://ultha.co/img/field-notes/issue-2/og.jpg","mainEntityOfPage":"https://ultha.co/field-notes/your-power-users-are-a-preview","url":"https://ultha.co/field-notes/your-power-users-are-a-preview","author":{"@type":"Person","name":"Ultha Moktan","url":"https://ultha.co/"},"publisher":{"@type":"Organization","name":"Ultha","url":"https://ultha.co/","logo":"https://ultha.co/apple-touch-icon.png"}}
@@ -217,7 +223,8 @@
   <p>Still dreading that first customer call? <a href="https://www.ultha.co/">I can help.</a></p>
   <p class="signoff">Ultha</p>
 
-  <h2>Source list</h2>
+  <details class="sources">
+  <summary>Sources (6)</summary>
   <p>Every number and named claim above is tied to a public source checked on November 20, 2026.</p>
   <ol>
     <li>Dan Hollick, "The asymmetry of token consumption," Cursor Insights, September 1, 2026: <a href="https://cursor.com/insights/the-asymmetry-of-token-consumption">https://cursor.com/insights/the-asymmetry-of-token-consumption</a></li>
@@ -227,6 +234,7 @@
     <li>Rahul Vohra, "How Superhuman built an engine to find product-market fit," Superhuman Blog, November 27, 2018 (first published in First Round Review on November 13, 2018): <a href="https://blog.superhuman.com/how-superhuman-built-an-engine-to-find-product-market-fit/">https://blog.superhuman.com/how-superhuman-built-an-engine-to-find-product-market-fit/</a></li>
     <li>Elena Verna, "Retention: The situationship of SaaS," June 23, 2025: <a href="https://www.elenaverna.com/p/retention-the-situationship-of-saas">https://www.elenaverna.com/p/retention-the-situationship-of-saas</a></li>
   </ol>
+  </details>
 </article>
 
 <div class="signup-block">
