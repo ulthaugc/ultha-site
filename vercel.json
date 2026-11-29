@@ -52,6 +52,16 @@
       "permanent": false
     },
     {
+      "source": "/guides/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/q1",
       "destination": "/pricing",
       "permanent": false
