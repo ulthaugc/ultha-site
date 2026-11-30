@@ -549,8 +549,10 @@
     .price-small { grid-template-columns: 1fr; }
     .quotes { grid-template-columns: 1fr; }
   }
+  /* Nov 30: tablet (761-860px) keeps the text menu; phone menu button takes over at 760px and below */
+  @media (min-width: 761px) and (max-width: 860px) { .nav-links { gap: 16px; } .nav-links a { font-size: 0.92rem; } }
+  @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
   @media (max-width: 860px) {
-    .nav-links a:not(.btn) { display: none; }
     .hero-grid, .split, .get-grid, .td-grid, .about-grid, .start-grid, .how-photo { grid-template-columns: 1fr; }
     .hero-grid .photo-frame { max-width: 420px; }
     .phrases { grid-template-columns: 1fr; }
