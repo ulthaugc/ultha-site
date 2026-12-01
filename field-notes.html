@@ -50,17 +50,22 @@
   @media (max-width: 860px) { .nav-links { gap: 16px; } }
   @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } .nav-links { gap: 8px; } .nav-links .mnav-btn { margin-left: 0; } }
 
-  /* Hero */
-  .hero { background: var(--blue); text-align: center; padding: clamp(52px, 8vw, 88px) 0 clamp(44px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+  /* Hero: copy + form on the left, recent issues on the right */
+  .hero { background: var(--blue); padding: clamp(28px, 4vw, 44px) 0 clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .hero .wrap { max-width: 1120px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy issues" "form issues"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .hero-copy { grid-area: copy; }
+  .issues { grid-area: issues; }
+  .hero-form { grid-area: form; }
   .hero .eyebrow { color: var(--accent); }
-  .hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); margin: 16px auto 0; max-width: 16ch; color: var(--ink); }
+  .hero h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-top: 10px; max-width: 15ch; color: var(--ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero .lead { font-size: 1.12rem; color: var(--ink-2); margin: 18px auto 0; max-width: 34rem; }
-  .byline { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 0.9rem; color: var(--ink-2); }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #D9E3FB; color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
+  .hero .lead { font-size: 1.05rem; color: var(--ink-2); margin-top: 12px; max-width: 30rem; }
+  .byline { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.88rem; color: var(--ink-2); }
+  .avatar { width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #D9E3FB; color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
 
   /* Compact signup card (Kit wiring unchanged) */
-  .signup { margin: 30px auto 0; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
+  .signup { margin-top: 20px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
   .signup label { display: grid; gap: 4px; font-size: 0.86rem; font-weight: 500; color: var(--ink); margin-bottom: 0; }
   .signup .lbl { display: block; }
   .signup input { font: inherit; width: 100%; padding: 8px 12px; font-size: 0.95rem; border-radius: 9px; border: 1.5px solid #D5DFF8; background: #fff; color: var(--ink); }
@@ -69,31 +74,53 @@
   .signup .btn { width: 100%; text-align: center; margin-top: 14px; padding: 10px 20px; }
   .signup .hint { margin-top: 8px; font-size: 0.85rem; color: var(--ink-3); text-align: center; }
   .signup .opt { color: var(--ink-3); font-weight: 400; }
-  .welcome, .err { margin: 26px auto 0; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
+  .welcome, .err { margin-top: 20px; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
   .welcome { background: color-mix(in srgb, var(--accent) 10%, #fff); border: 1px solid color-mix(in srgb, var(--accent) 25%, #fff); color: var(--ink); }
   .err { background: #FFF1EE; border: 1px solid #F3C0B6; color: var(--ink); }
-  .thanks { margin: 26px auto 0; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
+  .thanks { margin-top: 20px; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
+
+  /* Issues panel */
+  .panel-label { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 10px; }
+  .issue { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .issue + .issue { margin-top: 12px; }
+  .issue:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 16px 34px -28px color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-1px); }
+  .issue .meta { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .latest-issue .meta { color: var(--accent); }
+  .issue h2 { font-size: 1.22rem; margin-top: 6px; }
+  .issue .sum { margin-top: 6px; color: var(--ink-2); font-size: 0.93rem; line-height: 1.5; }
+  .ibody { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 10px; }
+  .ibody h2 { margin-top: 0; }
+  .stat { font-family: var(--sans); font-weight: 500; font-size: 3rem; line-height: 1; color: var(--accent); letter-spacing: -0.02em; text-align: center; }
+  .stat small { display: block; margin-top: 6px; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em; color: var(--ink-3); max-width: 8.5rem; line-height: 1.35; }
+  .more { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
 
   /* Sections */
   section.block { padding-top: clamp(40px, 5vw, 56px); }
   section.block:last-of-type { padding-bottom: clamp(40px, 5vw, 56px); }
 
-  /* Latest issue card */
-  .latest { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 14px; padding: 26px 30px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
-  .latest:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 16px 34px -28px color-mix(in srgb, var(--accent) 60%, transparent); }
-  .stat { font-family: var(--sans); font-weight: 500; font-size: clamp(2.8rem, 6vw, 3.6rem); line-height: 1; color: var(--accent); letter-spacing: -0.02em; text-align: center; }
-  .stat small { display: block; margin-top: 8px; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-3); max-width: 11rem; line-height: 1.35; }
-  .latest h2 { font-size: clamp(1.25rem, 2.4vw, 1.5rem); }
-  .latest p { margin-top: 6px; color: var(--ink-2); font-size: 0.97rem; }
-  .more { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
-
-  /* Earlier issues as rows */
-  .rows { margin-top: 18px; border-top: 1px solid var(--line); }
-  .rows a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
-  .rows a:hover .t { color: var(--accent); }
-  .rows .d { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-  .rows .t { font-family: var(--serif); font-size: 1.08rem; font-weight: 500; }
-  .rows .go { color: var(--accent); font-weight: 600; }
+  /* Tablet and phone: copy, then issues, then form */
+  @media (max-width: 899px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "issues" "form"; grid-template-rows: auto; }
+    .hero h1 { max-width: 22ch; }
+    .issues { margin-top: 20px; }
+    .signup, .welcome, .err, .thanks { max-width: none; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 22px 0 32px; }
+    .hero h1 { font-size: 2rem; max-width: none; }
+    .hero .lead { font-size: 0.98rem; margin-top: 8px; }
+    .issues { margin-top: 16px; }
+    .panel-label { margin: 0 0 8px; }
+    .issue { padding: 12px 14px; border-radius: 14px; }
+    .issue + .issue { margin-top: 8px; }
+    .issue h2 { font-size: 1.05rem; margin-top: 4px; }
+    .issue .sum { display: none; }
+    .issue .more { margin-top: 4px; font-size: 0.86rem; }
+    .ibody { gap: 14px; margin-top: 6px; }
+    .stat { font-size: 2.2rem; }
+    .stat small { max-width: 6.5rem; font-size: 0.64rem; }
+    .signup { margin-top: 18px; }
+  }
 
   /* What you'll get */
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
@@ -118,13 +145,7 @@
   footer .links { display: flex; flex-wrap: wrap; gap: 4px 0; }
 
   @media (max-width: 700px) {
-    .latest { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; text-align: left; }
-    .stat { text-align: left; }
-    .stat small { max-width: none; }
     .grid3 { grid-template-columns: 1fr; }
-    .rows a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-    .rows .d { grid-column: 1 / -1; }
-    .hero .lead { font-size: 1.04rem; }
   }
 </style>
 <script type="application/ld+json">
@@ -151,45 +172,53 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Field Notes</span>
-      <h1>The <em>10% of users</em> who drive everything</h1>
-      <p class="lead">What power users at AI companies do differently, and how to find more of them.</p>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Field Notes</span>
+        <h1>The <em>10% of users</em> who drive everything</h1>
+        <p class="lead">What power users at AI companies do differently, and how to find more of them.</p>
+      </div>
 
-      <div class="welcome" id="welcome" hidden>You're in. Watch your inbox for the next Field Notes.</div>
-      <div class="err" id="emailErr" hidden>Please enter a valid email.</div>
+      <aside class="issues" aria-label="Recent issues">
+        <span class="panel-label">Recent issues</span>
+        <a class="issue latest-issue" href="/field-notes/your-power-users-are-a-preview">
+          <span class="meta">Issue 2 · Nov 23 · Latest</span>
+          <div class="ibody">
+            <div class="stat">~&#8532;<small>of tokens came from Cursor's top 10% of users</small></div>
+            <div>
+              <h2>Your power users are a preview of everyone else.</h2>
+              <p class="sum">Cursor's top 10% used nearly two-thirds of the tokens. Here's what they do differently.</p>
+              <span class="more">Read Issue 2 &rarr;</span>
+            </div>
+          </div>
+        </a>
+        <a class="issue" href="/field-notes/why-great-demos-dont-close">
+          <span class="meta">Issue 1 · Nov 16</span>
+          <h2>They loved the demo. Then the thread went quiet.</h2>
+          <p class="sum">We called it timing. The data says otherwise.</p>
+          <span class="more">Read Issue 1 &rarr;</span>
+        </a>
+      </aside>
 
-      <form class="signup" id="fnForm" action="/api/subscribe" method="post">
-        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <div class="row">
-          <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-          <label><span class="lbl">What's your role? <span class="opt">(optional)</span></span>
-            <input name="role" maxlength="80" autocomplete="organization-title" placeholder="e.g. Founder, Head of Growth">
-          </label>
-        </div>
-        <button class="btn" type="submit">Subscribe to Field Notes</button>
-        <p class="hint">Free. No spam. Unsubscribe any time.</p>
-      </form>
-      <div class="thanks" id="fnThanks" hidden>You're in. Watch your inbox for the next Field Notes.</div>
+      <div class="hero-form">
+        <div class="welcome" id="welcome" hidden>You're in. Watch your inbox for the next Field Notes.</div>
+        <div class="err" id="emailErr" hidden>Please enter a valid email.</div>
 
-      <div><span class="byline"><span class="avatar" aria-hidden="true">UM</span>By Ultha Moktan · former PM at impact.com</span></div>
-    </div>
-  </section>
+        <form class="signup" id="fnForm" action="/api/subscribe" method="post">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="row">
+            <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+            <label><span class="lbl">What's your role? <span class="opt">(optional)</span></span>
+              <input name="role" maxlength="80" autocomplete="organization-title" placeholder="e.g. Founder, Head of Growth">
+            </label>
+          </div>
+          <button class="btn" type="submit">Subscribe to Field Notes</button>
+          <p class="hint">Free. No spam. Unsubscribe any time.</p>
+        </form>
+        <div class="thanks" id="fnThanks" hidden>You're in. Watch your inbox for the next Field Notes.</div>
 
-  <section class="block">
-    <div class="wrap">
-      <span class="eyebrow">Latest issue · Nov 23</span>
-      <a class="latest" href="/field-notes/your-power-users-are-a-preview">
-        <div class="stat">~&#8532;<small>of tokens came from Cursor's top 10% of users</small></div>
-        <div>
-          <h2>Your power users are a preview of everyone else.</h2>
-          <p>Cursor's top 10% used nearly two-thirds of the tokens. Here's what they do differently, and why it matters for the rest of your users.</p>
-          <span class="more">Read Issue 2 &rarr;</span>
-        </div>
-      </a>
-      <div class="rows" aria-label="Earlier issues">
-        <a href="/field-notes/why-great-demos-dont-close"><span class="d">Issue 1 · Nov 16</span><span class="t">They loved the demo. Then the thread went quiet.</span><span class="go" aria-hidden="true">&rarr;</span></a>
+        <div class="byline"><span class="avatar" aria-hidden="true">UM</span>By Ultha Moktan · former PM at impact.com</div>
       </div>
     </div>
   </section>
