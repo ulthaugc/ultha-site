@@ -51,21 +51,21 @@
   @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } .nav-links { gap: 8px; } .nav-links .mnav-btn { margin-left: 0; } }
 
   /* Hero: copy + form on the left, recent issues on the right */
-  .hero { background: var(--blue); padding: clamp(28px, 4vw, 44px) 0 clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .hero { background: var(--blue); padding: 40px 0; border-bottom: 1px solid var(--line); }
   .hero .wrap { max-width: 1120px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy issues" "form issues"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy issues" "form issues"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 64px); }
   .hero-copy { grid-area: copy; }
-  .issues { grid-area: issues; }
+  .issues { grid-area: issues; display: flex; flex-direction: column; }
   .hero-form { grid-area: form; }
-  .hero .eyebrow { color: var(--accent); }
-  .hero h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-top: 10px; max-width: 15ch; color: var(--ink); }
+  .hero .eyebrow { color: var(--accent); line-height: 20px; }
+  .hero h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-top: 12px; max-width: 15ch; color: var(--ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: 1.05rem; color: var(--ink-2); margin-top: 12px; max-width: 30rem; }
-  .byline { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.88rem; color: var(--ink-2); }
-  .avatar { width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #D9E3FB; color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
+  .byline { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.88rem; color: var(--ink-2); line-height: 32px; }
+  .avatar { width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #D9E3FB; color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
 
   /* Compact signup card (Kit wiring unchanged) */
-  .signup { margin-top: 20px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
+  .signup { margin-top: 24px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
   .signup label { display: grid; gap: 4px; font-size: 0.86rem; font-weight: 500; color: var(--ink); margin-bottom: 0; }
   .signup .lbl { display: block; }
   .signup input { font: inherit; width: 100%; padding: 8px 12px; font-size: 0.95rem; border-radius: 9px; border: 1.5px solid #D5DFF8; background: #fff; color: var(--ink); }
@@ -74,25 +74,26 @@
   .signup .btn { width: 100%; text-align: center; margin-top: 14px; padding: 10px 20px; }
   .signup .hint { margin-top: 8px; font-size: 0.85rem; color: var(--ink-3); text-align: center; }
   .signup .opt { color: var(--ink-3); font-weight: 400; }
-  .welcome, .err { margin-top: 20px; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
+  .welcome, .err { margin-top: 24px; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
   .welcome { background: color-mix(in srgb, var(--accent) 10%, #fff); border: 1px solid color-mix(in srgb, var(--accent) 25%, #fff); color: var(--ink); }
   .err { background: #FFF1EE; border: 1px solid #F3C0B6; color: var(--ink); }
-  .thanks { margin-top: 20px; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
+  .thanks { margin-top: 24px; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
 
   /* Issues panel */
-  .panel-label { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 10px; }
-  .issue { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .hero .panel-label { color: var(--ink-3); margin-bottom: 12px; }
+  .issue { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
   .issue + .issue { margin-top: 12px; }
   .issue:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 16px 34px -28px color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-1px); }
   .issue .meta { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .issues .issue { flex: 1 1 auto; }
   .latest-issue .meta { color: var(--accent); }
-  .issue h2 { font-size: 1.22rem; margin-top: 6px; }
+  .issue h2 { font-size: 1.3rem; margin-top: 10px; text-wrap: pretty; }
   .issue .sum { margin-top: 6px; color: var(--ink-2); font-size: 0.93rem; line-height: 1.5; }
-  .ibody { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 10px; }
-  .ibody h2 { margin-top: 0; }
-  .stat { font-family: var(--sans); font-weight: 500; font-size: 3rem; line-height: 1; color: var(--accent); letter-spacing: -0.02em; text-align: center; }
-  .stat small { display: block; margin-top: 6px; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em; color: var(--ink-3); max-width: 8.5rem; line-height: 1.35; }
-  .more { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .statrow { display: flex; align-items: center; gap: 18px; margin: 14px 0 6px; padding: 18px 20px; border-radius: 12px; background: var(--blue); }
+  .stat { font-family: var(--serif); font-weight: 600; font-size: 3rem; line-height: 1; color: var(--accent); letter-spacing: -0.01em; flex: none; }
+  .statcap { font-size: 0.93rem; line-height: 1.4; color: var(--ink-2); }
+  .more { display: inline-block; margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .next-note { margin-top: 12px; padding: 12px 16px; border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 12px; font-size: 0.88rem; color: var(--ink-2); text-align: center; }
 
   /* Sections */
   section.block { padding-top: clamp(40px, 5vw, 56px); }
@@ -102,24 +103,25 @@
   @media (max-width: 899px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "issues" "form"; grid-template-rows: auto; }
     .hero h1 { max-width: 22ch; }
-    .issues { margin-top: 20px; }
+    .issues { margin-top: 24px; }
+    .next-note { display: none; }
     .signup, .welcome, .err, .thanks { max-width: none; }
   }
   @media (max-width: 600px) {
-    .hero { padding: 22px 0 32px; }
-    .hero h1 { font-size: 2rem; max-width: none; }
-    .hero .lead { font-size: 0.98rem; margin-top: 8px; }
-    .issues { margin-top: 16px; }
-    .panel-label { margin: 0 0 8px; }
-    .issue { padding: 12px 14px; border-radius: 14px; }
-    .issue + .issue { margin-top: 8px; }
-    .issue h2 { font-size: 1.05rem; margin-top: 4px; }
+    .hero { padding: 24px 0 28px; }
+    .hero h1 { font-size: 2rem; max-width: none; margin-top: 8px; }
+    .hero .lead { font-size: 0.98rem; margin-top: 10px; }
+    .issues { margin-top: 20px; }
+    .hero .panel-label { margin-bottom: 10px; }
+    .issue { padding: 14px 16px; border-radius: 14px; }
+    .issue + .issue { margin-top: 10px; }
+    .issue h2 { font-size: 1.05rem; margin-top: 6px; }
     .issue .sum { display: none; }
-    .issue .more { margin-top: 4px; font-size: 0.86rem; }
-    .ibody { gap: 14px; margin-top: 6px; }
-    .stat { font-size: 2.2rem; }
-    .stat small { max-width: 6.5rem; font-size: 0.64rem; }
-    .signup { margin-top: 18px; }
+    .statrow { margin: 10px 0 2px; padding: 10px 12px; gap: 12px; }
+    .stat { font-size: 1.9rem; }
+    .statcap { font-size: 0.82rem; }
+    .issue .more { padding-top: 6px; font-size: 0.86rem; }
+    .signup, .welcome, .err, .thanks { margin-top: 20px; }
   }
 
   /* What you'll get */
@@ -180,17 +182,16 @@
       </div>
 
       <aside class="issues" aria-label="Recent issues">
-        <span class="panel-label">Recent issues</span>
+        <span class="eyebrow panel-label">Recent issues</span>
         <a class="issue latest-issue" href="/field-notes/your-power-users-are-a-preview">
           <span class="meta">Issue 2 · Nov 23 · Latest</span>
-          <div class="ibody">
-            <div class="stat">~&#8532;<small>of tokens came from Cursor's top 10% of users</small></div>
-            <div>
-              <h2>Your power users are a preview of everyone else.</h2>
-              <p class="sum">Cursor's top 10% used nearly two-thirds of the tokens. Here's what they do differently.</p>
-              <span class="more">Read Issue 2 &rarr;</span>
-            </div>
+          <div class="statrow">
+            <span class="stat">2/3</span>
+            <span class="statcap">Nearly two-thirds of tokens came from Cursor's top 10% of users.</span>
           </div>
+          <h2>Your power users are a preview of everyone else.</h2>
+          <p class="sum">What top users do differently, and why it matters for the rest.</p>
+          <span class="more">Read Issue 2 &rarr;</span>
         </a>
         <a class="issue" href="/field-notes/why-great-demos-dont-close">
           <span class="meta">Issue 1 · Nov 16</span>
@@ -198,6 +199,7 @@
           <p class="sum">We called it timing. The data says otherwise.</p>
           <span class="more">Read Issue 1 &rarr;</span>
         </a>
+        <p class="next-note">New issues arrive by email. Subscribe on the left to get the next one.</p>
       </aside>
 
       <div class="hero-form">
