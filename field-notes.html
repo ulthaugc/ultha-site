@@ -51,7 +51,7 @@
   @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } .nav-links { gap: 8px; } .nav-links .mnav-btn { margin-left: 0; } }
 
   /* Hero: copy + form on the left, recent issues on the right */
-  .hero { background: var(--blue); padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .hero { background: var(--blue); padding: 32px 0; border-bottom: 1px solid var(--line); }
   .hero .wrap { max-width: 1120px; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy issues" "form issues"; grid-template-rows: auto 1fr; column-gap: clamp(32px, 5vw, 64px); }
   .hero-copy { grid-area: copy; }
@@ -61,11 +61,11 @@
   .hero h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-top: 12px; max-width: 15ch; color: var(--ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: 1.05rem; color: var(--ink-2); margin-top: 12px; max-width: 30rem; }
-  .byline { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.88rem; color: var(--ink-2); line-height: 32px; }
+  .byline { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 0.88rem; color: var(--ink-2); line-height: 32px; }
   .avatar { width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #D9E3FB; color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
 
   /* Compact signup card (Kit wiring unchanged) */
-  .signup { margin-top: 24px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
+  .signup { margin-top: 20px; max-width: 420px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--ink) 45%, transparent); scroll-margin-top: 96px; }
   .signup label { display: grid; gap: 4px; font-size: 0.86rem; font-weight: 500; color: var(--ink); margin-bottom: 0; }
   .signup .lbl { display: block; }
   .signup input { font: inherit; width: 100%; padding: 8px 12px; font-size: 0.95rem; border-radius: 9px; border: 1.5px solid #D5DFF8; background: #fff; color: var(--ink); }
@@ -73,11 +73,14 @@
   .signup .row { display: grid; gap: 10px; }
   .signup .btn { width: 100%; text-align: center; margin-top: 14px; padding: 10px 20px; }
   .signup .hint { margin-top: 8px; font-size: 0.85rem; color: var(--ink-3); text-align: center; }
-  .signup .opt { color: var(--ink-3); font-weight: 400; }
-  .welcome, .err { margin-top: 24px; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
+  .signup .opt { color: var(--ink-3); font-weight: 400; font-size: 0.8rem; }
+  .proof { margin-top: 12px; font-size: 0.88rem; color: var(--ink-2); }
+  .proof a { font-weight: 600; text-decoration: none; }
+  #issues { scroll-margin-top: 80px; }
+  .welcome, .err { margin-top: 20px; max-width: 420px; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 500; }
   .welcome { background: color-mix(in srgb, var(--accent) 10%, #fff); border: 1px solid color-mix(in srgb, var(--accent) 25%, #fff); color: var(--ink); }
   .err { background: #FFF1EE; border: 1px solid #F3C0B6; color: var(--ink); }
-  .thanks { margin-top: 24px; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
+  .thanks { margin-top: 20px; max-width: 420px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; text-align: center; }
 
   /* Issues panel */
   .hero .panel-label { color: var(--ink-3); margin-bottom: 12px; }
@@ -106,12 +109,13 @@
     .issues { margin-top: 24px; }
     .next-note { display: none; }
     .signup, .welcome, .err, .thanks { max-width: none; }
+    .get-list { grid-template-columns: 1fr; gap: 12px; }
   }
   @media (max-width: 600px) {
-    .hero { padding: 24px 0 28px; }
-    .hero h1 { font-size: 2rem; max-width: none; margin-top: 8px; }
+    .hero { padding: 20px 0 24px; }
+    .hero h1 { font-size: 1.85rem; max-width: none; margin-top: 6px; }
     .hero .lead { font-size: 0.98rem; margin-top: 10px; }
-    .issues { margin-top: 20px; }
+    .issues { margin-top: 16px; }
     .hero .panel-label { margin-bottom: 10px; }
     .issue { padding: 14px 16px; border-radius: 14px; }
     .issue + .issue { margin-top: 10px; }
@@ -121,24 +125,38 @@
     .stat { font-size: 1.9rem; }
     .statcap { font-size: 0.82rem; }
     .issue .more { padding-top: 6px; font-size: 0.86rem; }
-    .signup, .welcome, .err, .thanks { margin-top: 20px; }
+    .signup, .welcome, .err, .thanks { margin-top: 16px; }
+    .signup { padding: 14px 14px 10px; }
+    .signup .row { gap: 8px; }
+    .signup .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .signup .fields input { font-size: 0.86rem; padding: 8px 10px; }
+    .issue .more { display: none; }
+    .signup .btn { margin-top: 12px; }
+    .hero .lead { margin-bottom: 0; }
+    .proof { margin-top: 10px; }
   }
 
-  /* What you'll get */
-  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-  .get { background: var(--blue); border-radius: 14px; padding: 20px 20px 22px; }
-  .get svg { display: block; width: 22px; height: 22px; color: var(--accent); }
-  .get h3 { font-size: 1.12rem; margin-top: 14px; }
-  .get p { margin-top: 6px; font-size: 0.93rem; color: var(--ink-2); line-height: 1.5; }
+  /* What you'll get: slim lines, not cards */
+  .get-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; }
+  .get-list li { font-size: 0.95rem; color: var(--ink-2); line-height: 1.45; padding: 0 0 0 0; }
+  .get-list strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.05rem; color: var(--ink); margin-bottom: 2px; }
 
-  /* Dark CTA band */
+  /* Dark CTA band with a real subscribe form */
   .cta { background: var(--dark); color: #fff; border-radius: 16px; text-align: center; padding: clamp(30px, 4vw, 40px) 24px; }
   .cta h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 1.9rem); }
-  .cta p { color: #B9C4DC; margin: 8px auto 0; font-size: 0.97rem; }
-  .cta .btn { margin-top: 18px; background: var(--yellow); color: var(--ink); }
+  .cta-form { margin: 22px auto 0; max-width: 640px; }
+  .cta-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; gap: 10px; align-items: stretch; }
+  .cta-form input { font: inherit; width: 100%; padding: 10px 12px; font-size: 0.95rem; border-radius: 9px; border: 1.5px solid transparent; background: #fff; color: var(--ink); }
+  .cta-form input:focus { outline: 2px solid color-mix(in srgb, var(--yellow) 70%, #fff); }
+  .cta .btn { background: var(--yellow); color: var(--ink); padding: 10px 20px; white-space: nowrap; }
   .cta .btn:hover { background: #FFD36E; }
+  .cta .btn:disabled { opacity: 0.7; cursor: default; }
+  .cta .hint { margin-top: 12px; font-size: 0.85rem; color: #B9C4DC; }
+  .cta-err { margin: 14px auto 0; max-width: 640px; border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; font-weight: 500; background: #5A2430; color: #FFE8E4; }
+  .cta-thanks { margin: 22px auto 0; max-width: 640px; padding: 14px; border-radius: 12px; background: color-mix(in srgb, #fff 10%, transparent); font-weight: 500; }
   .also { text-align: center; margin-top: 22px; color: var(--ink-2); font-size: 0.95rem; }
   .also a { font-weight: 600; text-decoration: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
   footer { margin-top: clamp(40px, 5vw, 56px); padding-block: 28px; font-size: 0.85rem; color: var(--ink-3); border-top: 1px solid var(--line); }
   footer .wrap { max-width: 1120px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
@@ -147,7 +165,8 @@
   footer .links { display: flex; flex-wrap: wrap; gap: 4px 0; }
 
   @media (max-width: 700px) {
-    .grid3 { grid-template-columns: 1fr; }
+    .get-list { grid-template-columns: 1fr; gap: 12px; }
+    .cta-row { grid-template-columns: 1fr; }
   }
 </style>
 <script type="application/ld+json">
@@ -181,7 +200,7 @@
         <p class="lead">What power users at AI companies do differently, and how to find more of them.</p>
       </div>
 
-      <aside class="issues" aria-label="Recent issues">
+      <aside class="issues" id="issues" aria-label="Recent issues">
         <span class="eyebrow panel-label">Recent issues</span>
         <a class="issue latest-issue" href="/field-notes/your-power-users-are-a-preview">
           <span class="meta">Issue 2 · Nov 23 · Latest</span>
@@ -209,17 +228,19 @@
         <form class="signup" id="fnForm" action="/api/subscribe" method="post">
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
           <div class="row">
-            <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
-            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-            <label><span class="lbl">What's your role? <span class="opt">(optional)</span></span>
+            <div class="fields">
+              <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+            </div>
+            <label><span class="lbl">What's your role? <span class="opt">(optional, so we can send the most relevant notes)</span></span>
               <input name="role" maxlength="80" autocomplete="organization-title" placeholder="e.g. Founder, Head of Growth">
             </label>
           </div>
           <button class="btn" type="submit">Subscribe to Field Notes</button>
-          <p class="hint">Free. No spam. Unsubscribe any time.</p>
+          <p class="hint">Free. No spam. Unsubscribe anytime.</p>
         </form>
         <div class="thanks" id="fnThanks" hidden>You're in. Watch your inbox for the next Field Notes.</div>
-
+        <p class="proof"><a href="#issues">2 issues so far, free to read here &rarr;</a></p>
         <div class="byline"><span class="avatar" aria-hidden="true">UM</span>By Ultha Moktan · former PM at impact.com</div>
       </div>
     </div>
@@ -228,23 +249,11 @@
   <section class="block">
     <div class="wrap">
       <span class="eyebrow">What you'll get</span>
-      <div class="grid3">
-        <article class="get">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16V11M12 16V8M16 16v-3"/></svg>
-          <h3>Power users</h3>
-          <p>What the top users of AI tools do differently from everyone else.</p>
-        </article>
-        <article class="get">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="11" cy="11" r="3.5"/><path d="M13.6 13.6 17 17"/></svg>
-          <h3>Real company reviews</h3>
-          <p>Close looks at real AI startups, built from public sources.</p>
-        </article>
-        <article class="get">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l4-4 3 3 4-5"/></svg>
-          <h3>Adoption moves</h3>
-          <p>Ways to help more of your users get to power user habits.</p>
-        </article>
-      </div>
+      <ul class="get-list">
+        <li><strong>Power users.</strong> What the top users of AI tools do differently from everyone else.</li>
+        <li><strong>Real company reviews.</strong> Close looks at real AI startups, built from public sources.</li>
+        <li><strong>Adoption moves.</strong> Ways to help more of your users get to power user habits.</li>
+      </ul>
     </div>
   </section>
 
@@ -252,8 +261,19 @@
     <div class="wrap">
       <div class="cta">
         <h2>Get the next issue in your inbox</h2>
-        <p>Free. No spam. Unsubscribe any time.</p>
-        <a class="btn" href="#fnForm" id="ctaJump">Subscribe to Field Notes</a>
+        <div class="cta-err" id="ctaErr" hidden>Please enter a valid email.</div>
+        <form class="cta-form" id="ctaForm" action="/api/subscribe" method="post">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="cta-row">
+            <label class="sr-only" for="ctaName">Name</label>
+            <input id="ctaName" name="name" autocomplete="name" required placeholder="Your name">
+            <label class="sr-only" for="ctaEmail">Email</label>
+            <input id="ctaEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+            <button class="btn" type="submit">Subscribe</button>
+          </div>
+          <p class="hint">Free. No spam. Unsubscribe anytime.</p>
+        </form>
+        <div class="cta-thanks" id="ctaThanks" hidden>You're in. Watch your inbox for the next Field Notes.</div>
       </div>
       <p class="also">We also help AI startups find their power users. <a href="/">See how &rarr;</a></p>
     </div>
@@ -274,63 +294,50 @@
 
 <script>
 (function () {
+  function show(id) { var el = document.getElementById(id); if (el) el.hidden = false; }
+  function hide(id) { var el = document.getElementById(id); if (el) el.hidden = true; }
   var q = location.search;
   if (/[?&]welcome=1\b/.test(q)) {
-    var w = document.getElementById('welcome');
-    if (w) w.hidden = false;
-    var f = document.getElementById('fnForm');
-    if (f) f.hidden = true;
+    show('welcome');
+    hide('fnForm');
+    hide('ctaForm');
+    show('ctaThanks');
   }
-  if (/[?&]error=email\b/.test(q)) {
-    var e = document.getElementById('emailErr');
-    if (e) e.hidden = false;
-  }
+  if (/[?&]error=email\b/.test(q)) show('emailErr');
   if (/[?&]error=name\b/.test(q)) {
     var n = document.getElementById('emailErr');
     if (n) { n.hidden = false; n.textContent = 'Please enter your name.'; }
   }
-  var form = document.getElementById('fnForm');
-  var thanks = document.getElementById('fnThanks');
-  if (!form) return;
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var btn = form.querySelector('button[type=submit]');
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    if (btn) btn.disabled = true;
-    fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, j: j }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error((res.j && res.j.error) || '');
-        form.hidden = true;
-        if (thanks) thanks.hidden = false;
-        if (res.j && res.j.kit && thanks) { var d = document.createElement('p'); d.style.cssText = 'font:12px monospace;color:#586A7C;margin-top:8px'; d.textContent = 'Preview check: ' + res.j.kit.join(', '); thanks.appendChild(d); }
+
+  function bindSubscribe(form, thanks, err) {
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (err) err.hidden = true;
+      if (btn) btn.disabled = true;
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
       })
-      .catch(function (x) {
-        var err = document.getElementById('emailErr');
-        if (err) { err.hidden = false; err.textContent = (x && x.message) || 'That didn’t send. Please email ultha@ultha.co instead.'; }
-        if (btn) btn.disabled = false;
-      });
-  });
-})();
-</script>
-<script>
-(function () {
-  var j = document.getElementById('ctaJump');
-  if (!j) return;
-  j.addEventListener('click', function (ev) {
-    var f = document.getElementById('fnForm');
-    var target = (f && !f.hidden) ? f : (document.getElementById('fnThanks') || document.getElementById('welcome'));
-    if (!target) return;
-    ev.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    var n = f && !f.hidden && f.querySelector('input[name=name]');
-    if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 450);
-  });
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error((res.j && res.j.error) || '');
+          form.hidden = true;
+          if (thanks) thanks.hidden = false;
+          if (res.j && res.j.kit && thanks) { var d = document.createElement('p'); d.style.cssText = 'font:12px monospace;color:#586A7C;margin-top:8px'; d.textContent = 'Preview check: ' + res.j.kit.join(', '); thanks.appendChild(d); }
+        })
+        .catch(function (x) {
+          if (err) { err.hidden = false; err.textContent = (x && x.message) || 'That didn’t send. Please email ultha@ultha.co instead.'; }
+          if (btn) btn.disabled = false;
+        });
+    });
+  }
+  bindSubscribe(document.getElementById('fnForm'), document.getElementById('fnThanks'), document.getElementById('emailErr'));
+  bindSubscribe(document.getElementById('ctaForm'), document.getElementById('ctaThanks'), document.getElementById('ctaErr'));
 })();
 </script>
 <script src="/menu.js" defer></script>
